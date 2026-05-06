@@ -9,27 +9,27 @@ let cartasSeleccionadas = new Set();
 const $ = (sel) => document.querySelector(sel);
 
 const ui = {
-  lobby: #lobby,
-  game: #game,
-  lobbyInfo: #lobby-info,
-  lobbyPlayers: #lobby-players,
-  btnIniciar: #btn-iniciar,
-  turnInfo: #turn-info,
-  pozoCount: #pozo-count,
-  playersArea: #players-area,
-  lastPlay: #last-play,
-  lastPlayText: #last-play-text,
-  btnMentiroso: #btn-mentiroso,
-  myHand: #my-hand,
-  handCount: #hand-count,
-  playControls: #play-controls,
-  rangoSelect: #rango-select,
-  btnJugar: #btn-jugar,
-  messageArea: #message-area,
-  gameOver: #game-over,
-  winnerText: #winner-text,
-  btnReiniciar: #btn-reiniciar,
-  toastArea: #toast-area
+  lobby: $('#lobby'),
+  game: $('#game'),
+  lobbyInfo: $('#lobby-info'),
+  lobbyPlayers: $('#lobby-players'),
+  btnIniciar: $('#btn-iniciar'),
+  turnInfo: $('#turn-info'),
+  pozoCount: $('#pozo-count'),
+  playersArea: $('#players-area'),
+  lastPlay: $('#last-play'),
+  lastPlayText: $('#last-play-text'),
+  btnMentiroso: $('#btn-mentiroso'),
+  myHand: $('#my-hand'),
+  handCount: $('#hand-count'),
+  playControls: $('#play-controls'),
+  rangoSelect: $('#rango-select'),
+  btnJugar: $('#btn-jugar'),
+  messageArea: $('#message-area'),
+  gameOver: $('#game-over'),
+  winnerText: $('#winner-text'),
+  btnReiniciar: $('#btn-reiniciar'),
+  toastArea: $('#toast-area')
 };
 
 function toast(msg, dur) {
@@ -113,6 +113,9 @@ function renderEstado() {
     if (estadoActual.ultimasCartasInfo) {
       const j = estadoActual.jugadores[estadoActual.ultimasCartasInfo.jugador];
       ui.lastPlayText.textContent = j.nombre + ' declaro ' + estadoActual.ultimasCartasInfo.cantidad + ' carta(s) de ' + estadoActual.ultimasCartasInfo.rango;
+      ui.lastPlay.classList.remove('hidden');
+    } else {
+      ui.lastPlay.classList.add('hidden');
     }
     renderRangoSelect();
     if (estadoActual.rangoDeclarado) {

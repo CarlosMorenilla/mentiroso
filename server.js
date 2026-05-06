@@ -1,4 +1,7 @@
-﻿const express = require('express');
+﻿// ⚠️ NOTE: Do NOT kill all node processes when stopping the game!
+// Only stop the specific server process. Killing all processes can cause issues.
+
+const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
