@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>El Mentiroso</title>
+  <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+  <div id='lobby'>
+    <h1>El Mentiroso</h1>
+    <p id='lobby-info'>Esperando jugadores...</p>
+    <div id='lobby-players'></div>
+    <button id='btn-iniciar' class='btn btn-primary' disabled>Iniciar Juego (min 2)</button>
+  </div>
+
+  <div id='game' class='hidden'>
+    <div id='top-bar'>
+      <div id='turn-info'></div>
+      <div id='pozo-info'>Pozo: <span id='pozo-count'>0</span> cartas</div>
+    </div>
+
+    <div id='players-area'></div>
+
+    <div id='last-play' class='hidden'>
+      <span id='last-play-text'></span>
+      <button id='btn-mentiroso' class='btn btn-danger'>MENTIROSO!</button>
+    </div>
+
+    <div id='my-hand-area'>
+      <h3>Tu Mano (<span id='hand-count'>0</span> cartas)</h3>
+      <div id='my-hand'></div>
+
+      <div id='play-controls' class='hidden'>
+        <div class='control-row'>
+          <label>Declarar:</label>
+          <select id='rango-select'></select>
+        </div>
+        <button id='btn-jugar' class='btn btn-primary' disabled>Jugar Cartas</button>
+      </div>
+    </div>
+
+    <div id='message-area'></div>
+
+    <div id='game-over' class='hidden'>
+      <h2 id='winner-text'></h2>
+      <button id='btn-reiniciar' class='btn btn-primary'>Nueva Partida</button>
+    </div>
+  </div>
+
+  <div id='toast-area'></div>
+
+  <script src='/socket.io/socket.io.js'></script>
+  <script src='game.js'></script>
+</body>
+</html>
